@@ -51,6 +51,7 @@ export const natal = {
       photos: [
         { file: "taca-ninho-morango", alt: "Sobremesa na taça com creme, morangos nas camadas e no topo, e tampa com laço vermelho", position: "center 35%" },
         { file: "pavetone-taca", alt: "Pavetone na taça com camadas de creme branco e de chocolate, morangos no topo e tampa com laço vermelho", position: "center 30%" },
+        { file: "taca-delicia-abacaxi", alt: "Delícia de abacaxi na taça, com camadas de pão de ló, creme e abacaxi, e borda de chantilly com abacaxi no centro", position: "center 40%" },
       ],
     },
     {
@@ -63,6 +64,7 @@ export const natal = {
       photos: [
         { file: "pavetone", alt: "Pavetone na travessa, visto de cima, com cobertura de chocolate e borda de bolinhas de chocolate com pintinhas douradas", position: "center 45%" },
         { file: "ninho-com-morango", alt: "Ninho com morango na travessa, com morangos nas camadas e flor de morangos no topo, ao lado de um arranjo de Natal" },
+        { file: "travessa-surpresa-uva", alt: "Surpresa de uva na travessa, com camadas de creme e chocolate, granulado e uvas verdes no topo", position: "center 60%" },
       ],
     },
     {
