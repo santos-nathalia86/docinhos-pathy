@@ -1,3 +1,4 @@
+import { useEffect, useRef, useState } from "react";
 import Photo from "../components/Photo.jsx";
 import Reveal from "../components/Reveal.jsx";
 import SectionHeading from "../components/SectionHeading.jsx";
@@ -5,15 +6,87 @@ import WhatsAppButton from "../components/WhatsAppButton.jsx";
 import { natal, natalMenu, natalOthers } from "../data/natal.js";
 import { Bow, Sparkle } from "./NatalShapes.jsx";
 
-// Fotos do card: uma ou várias lado a lado
-function CardPhotos({ item }) {
+function Chevron({ direction }) {
   return (
-    <div className={`natal-card-photos ${item.photos.length > 1 ? "is-multi" : ""} ${item.photos.length === 3 ? "is-trio" : ""}`}>
-      {item.photos.map((photo) => (
-        <div key={photo.file} className={`natal-card-photo ${photo.cover ? "natal-card-photo--cover" : ""}`}>
-          <Photo src={photo.src} alt={photo.alt} label={item.name} position={photo.position} />
-        </div>
-      ))}
+    <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+      <path d={direction === "prev" ? "M15 5l-7 7 7 7" : "M9 5l7 7-7 7"} />
+    </svg>
+  );
+}
+
+// Fotos do card: uma só, ou um carrossel com setinhas e bolinhas quando há várias.
+// O carrossel usa a rolagem nativa com encaixe, então no celular também dá para arrastar.
+function CardPhotos({ item }) {
+  const trackRef = useRef(null);
+  const [active, setActive] = useState(0);
+  const total = item.photos.length;
+  const ratioStyle = item.mobileRatio ? { "--mobile-ratio": item.mobileRatio } : undefined;
+
+  useEffect(() => {
+    const track = trackRef.current;
+    if (!track || total < 2 || !("IntersectionObserver" in window)) return undefined;
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) setActive(Array.from(track.children).indexOf(entry.target));
+        });
+      },
+      { root: track, threshold: 0.6 }
+    );
+    Array.from(track.children).forEach((slide) => observer.observe(slide));
+    return () => observer.disconnect();
+  }, [total]);
+
+  const goTo = (index) => {
+    const track = trackRef.current;
+    const next = (index + total) % total;
+    const slide = track?.children[next];
+    if (slide) track.scrollTo({ left: slide.offsetLeft, behavior: "smooth" });
+    setActive(next);
+  };
+
+  if (total < 2) {
+    return (
+      <div className="natal-card-photos" style={ratioStyle}>
+        <PhotoSlide photo={item.photos[0]} label={item.name} />
+      </div>
+    );
+  }
+
+  return (
+    <div className="natal-card-photos natal-carousel" style={ratioStyle} role="group" aria-roledescription="carrossel" aria-label={`Fotos: ${item.name}`}>
+      <div ref={trackRef} className="natal-carousel-track">
+        {item.photos.map((photo, index) => (
+          <PhotoSlide key={photo.file} photo={photo} label={item.name} hidden={index !== active} />
+        ))}
+      </div>
+      <button type="button" className="natal-carousel-arrow natal-carousel-arrow--prev" aria-label="Foto anterior" onClick={() => goTo(active - 1)}>
+        <Chevron direction="prev" />
+      </button>
+      <button type="button" className="natal-carousel-arrow natal-carousel-arrow--next" aria-label="Próxima foto" onClick={() => goTo(active + 1)}>
+        <Chevron direction="next" />
+      </button>
+      <div className="natal-carousel-dots">
+        {item.photos.map((photo, index) => (
+          <button
+            key={photo.file}
+            type="button"
+            className={index === active ? "is-active" : ""}
+            aria-label={`Ver foto ${index + 1} de ${total}`}
+            aria-current={index === active ? "true" : undefined}
+            onClick={() => goTo(index)}
+          />
+        ))}
+      </div>
+    </div>
+  );
+}
+
+function PhotoSlide({ photo, label, hidden }) {
+  return (
+    <div className="natal-card-photo" aria-hidden={hidden ? "true" : undefined}
+    >
+      <Photo src={photo.src} alt={photo.alt} label={label} position={photo.position} />
     </div>
   );
 }

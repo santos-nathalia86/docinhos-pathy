@@ -25,10 +25,12 @@ export const natal = {
   // ===== Cardápio de Natal (do PDF da Pathy). Preços e sabores: editar aqui. =====
   // Fotos em src/assets/fotos/natal/, pelo nome do arquivo ("file").
   // position: qual parte da foto aparece no recorte do card (útil em fotos em pé).
-  // cover: true deixa a foto maior que as outras do mesmo card (capa).
+  // Com mais de uma foto, o card vira um carrossel (setinhas e bolinhas), na ordem da lista.
+  // mobileRatio: formato da foto no celular (ex.: "4 / 5" para taças em pé); o padrão é 4 / 3.
   cardapio: [
     {
       id: "panetones",
+      mobileRatio: "1 / 1",
       name: "Panetones trufados",
       price: "R$ 110,00",
       flavorsLabel: "Sabores",
@@ -43,15 +45,16 @@ export const natal = {
     },
     {
       id: "sobremesa-taca",
+      mobileRatio: "4 / 5",
       name: "Sobremesa na taça",
       price: "R$ 165,00",
       serves: "Serve 10 pessoas",
       flavorsLabel: "Sabores",
       flavors: ["Ninho com morango e chocolate", "Ninho com uva e chocolate", "Delícia de abacaxi", "Olho de sogra", "Pavetone"],
       photos: [
+        { file: "taca-delicia-abacaxi", alt: "Delícia de abacaxi na taça, com camadas de pão de ló, creme e abacaxi, e borda de chantilly com abacaxi no centro", position: "57% 40%" },
         { file: "taca-ninho-morango", alt: "Sobremesa na taça com creme, morangos nas camadas e no topo, e tampa com laço vermelho", position: "center 35%" },
         { file: "pavetone-taca", alt: "Pavetone na taça com camadas de creme branco e de chocolate, morangos no topo e tampa com laço vermelho", position: "center 30%" },
-        { file: "taca-delicia-abacaxi", alt: "Delícia de abacaxi na taça, com camadas de pão de ló, creme e abacaxi, e borda de chantilly com abacaxi no centro", position: "center 40%" },
       ],
     },
     {
@@ -62,13 +65,14 @@ export const natal = {
       flavorsLabel: "Sabores",
       flavors: ["Ninho com morango e chocolate", "Ninho com uva e chocolate", "Delícia de abacaxi", "Olho de sogra", "Pavetone"],
       photos: [
-        { file: "pavetone", alt: "Pavetone na travessa, visto de cima, com cobertura de chocolate e borda de bolinhas de chocolate com pintinhas douradas", position: "center 45%" },
-        { file: "ninho-com-morango", alt: "Ninho com morango na travessa, com morangos nas camadas e flor de morangos no topo, ao lado de um arranjo de Natal" },
+        { file: "ninho-com-morango", alt: "Ninho com morango na travessa, com morangos nas camadas e flor de morangos no topo, ao lado de um arranjo de Natal", position: "center 60%" },
         { file: "travessa-surpresa-uva", alt: "Surpresa de uva na travessa, com camadas de creme e chocolate, granulado e uvas verdes no topo", position: "center 60%" },
+        { file: "pavetone", alt: "Pavetone na travessa, visto de cima, com cobertura de chocolate e borda de bolinhas de chocolate com pintinhas douradas", position: "center 45%" },
       ],
     },
     {
       id: "biscoito",
+      mobileRatio: "1 / 1",
       name: "Biscoito amanteigado",
       price: "R$ 50,00",
       serves: "Caixa de biscoito",
@@ -86,7 +90,7 @@ export const natal = {
       name: "Banoffee",
       description: "Base crocante, camada cremosa de doce de leite com banana e chantilly, finalizado com canela.",
       photos: [
-        { file: "banoffee", alt: "Banoffee visto de lado, com base de biscoito, camada de doce de leite e rosetas de chantilly polvilhadas com canela" },
+        { file: "banoffee", alt: "Banoffee visto de lado sobre toalha xadrez rosa, com base de biscoito, camada de doce de leite e rosetas de chantilly polvilhadas com canela", position: "center 45%" },
       ],
     },
     {
@@ -94,7 +98,7 @@ export const natal = {
       name: "Romeu e Julieta",
       description: "A dupla clássica de goiabada e queijo, com cobertura gratinada e uma arvorezinha de goiabada.",
       photos: [
-        { file: "romeu-e-julieta", alt: "Romeu e Julieta em travessa de vidro, com cobertura gratinada dourada e uma árvore de Natal de goiabada no centro", position: "center 42%" },
+        { file: "romeu-e-julieta", alt: "Romeu e Julieta em travessa de vidro sobre toalha xadrez rosa, com cobertura gratinada dourada e uma árvore de Natal de goiabada no centro", position: "center 42%" },
       ],
     },
   ],
