@@ -12,11 +12,11 @@ export const BRAND_NAME = "Docinhos da Pathy";
 
 export const navLinks = [
   { label: "Início", href: "#inicio" },
+  // Só durante o Natal (veja src/data/natal.js)
+  ...(NATAL_ATIVO ? [natal.nav] : []),
   { label: "Sobre", href: "#sobre" },
   { label: "Produtos", href: "#produtos" },
   { label: "Galeria", href: "#galeria" },
-  // Só durante o Natal (veja src/data/natal.js)
-  ...(NATAL_ATIVO ? [natal.nav] : []),
   { label: "Depoimentos", href: "#depoimentos" },
   { label: "Contato", href: "#contato" },
 ];
