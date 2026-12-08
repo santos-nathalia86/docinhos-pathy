@@ -19,10 +19,11 @@ export default function App() {
       <Header />
       <main>
         <Hero />
+        {/* No Natal, o cardápio especial vem logo depois da abertura */}
+        {NATAL_ATIVO && <NatalSection />}
         <About />
         <Products />
         <Gallery />
-        {NATAL_ATIVO && <NatalSection />}
         <Testimonials />
         <HowToOrder />
         <Contact />
